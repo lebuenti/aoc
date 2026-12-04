@@ -21,24 +21,26 @@ E = {}
 for f in F.splitlines():
   fr, to = f.split(": ")
   E[fr] = to.split(" ")
-print(E)
 
 P = []
 S = [("svr", [])]
 seen = []
 while S:
   now, path = S.pop()
-  print(now, path)
-  #if path in seen:
-  #  continue
+  npath = [*path, now]
+  if npath in seen:
+    continue
   seen.append(path)
   if now in path:
     continue
   if now == "out":
-    P.append([*path, now])
+    print(npath)
+    P.append(npath)
     continue
   for nn in E[now]:
-    S.append((nn, [*path, now]))
+    S.append((nn, npath))
 print(P)
 print(len(P))
+
+
 
